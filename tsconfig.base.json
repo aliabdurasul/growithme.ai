@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@nexora/domain": ["packages/domain/src/index.ts"],
+      "@nexora/application": ["packages/application/src/index.ts"],
+      "@nexora/contracts": ["packages/contracts/src/index.ts"],
+      "@nexora/api-client": ["packages/api-client/src/index.ts"],
+      "@nexora/validation": ["packages/validation/src/index.ts"],
+      "@nexora/config": ["packages/config/src/index.ts"],
+      "@nexora/ui-tokens": ["packages/ui-tokens/src/index.ts"]
+    },
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "exclude": ["node_modules", "dist", "build", "apps"]
+}
