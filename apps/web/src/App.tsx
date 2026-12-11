@@ -10,6 +10,8 @@ import { BusinessCreatePage } from "./pages/BusinessCreatePage";
 import { BusinessSettingsPage } from "./pages/BusinessSettingsPage";
 import { ProductLibraryPage } from "./pages/ProductLibraryPage";
 import { ProductCreatePage } from "./pages/ProductCreatePage";
+import { InstagramConnectPage } from "./pages/InstagramConnectPage";
+import { InstagramCallbackPage } from "./pages/InstagramCallbackPage";
 
 function AppWithAuth() {
   const { loading } = useAuth();
@@ -60,6 +62,15 @@ function AppWithAuth() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/instagram/connect"
+          element={
+            <ProtectedRoute>
+              <InstagramConnectPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/auth/instagram/callback" element={<InstagramCallbackPage />} />
         <Route
           path="/dashboard"
           element={
