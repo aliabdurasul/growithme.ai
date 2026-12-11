@@ -29,5 +29,5 @@
     },
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "exclude": ["node_modules", "dist", "build", "apps"]
+  "exclude": ["node_modules", "dist", "build"]
 }

@@ -1,29 +1,73 @@
-import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider, useAuth } from "./contexts/AuthContext";
+import { ProtectedRoute } from "./components/auth/ProtectedRoute";
+import { LoginPage } from "./pages/LoginPage";
+import { RegisterPage } from "./pages/RegisterPage";
+import { ResetPasswordPage } from "./pages/ResetPasswordPage";
+import { DashboardPage } from "./pages/DashboardPage";
+import { ProfilePage } from "./pages/ProfilePage";
+import { BusinessCreatePage } from "./pages/BusinessCreatePage";
+import { BusinessSettingsPage } from "./pages/BusinessSettingsPage";
+
+function AppWithAuth() {
+  const { loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-slate-900" />
+      </div>
+    );
+  }
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/auth/reset-password" element={<ResetPasswordPage />} />
+        <Route
+          path="/business/create"
+          element={
+            <ProtectedRoute>
+              <BusinessCreatePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/business/settings"
+          element={
+            <ProtectedRoute>
+              <BusinessSettingsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/" element={<DashboardPage />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
 
 export default function App() {
   return (
-    <div
-      style={{ padding: 24, fontFamily: "system-ui, sans-serif", maxWidth: 800, margin: "0 auto" }}
-    >
-      <h1>NEXORA</h1>
-      <p>AI Marketing SaaS for Small & Medium Businesses</p>
-
-      <div style={{ marginTop: 32, border: "1px solid #e2e8f0", borderRadius: 8, padding: 16 }}>
-        <h2>System Status</h2>
-        <p>Phase 0 — Architecture & System Foundation</p>
-        <ul>
-          <li>Repository: Initialized</li>
-          <li>SYSTEM_BIBLE.md: Created</li>
-          <li>Documentation: Complete</li>
-          <li>ADRs: ADR-001 through ADR-008</li>
-          <li>Monorepo: npm workspaces</li>
-          <li>Mock adapters: Available (development mode)</li>
-        </ul>
-      </div>
-
-      <div style={{ marginTop: 24, color: "#64748B", fontSize: 14 }}>
-        <p>Next: Phase 1 — MVP Skeleton (PWA shell, auth, business profile, dashboard)</p>
-      </div>
-    </div>
+    <AuthProvider>
+      <AppWithAuth />
+    </AuthProvider>
   );
 }
