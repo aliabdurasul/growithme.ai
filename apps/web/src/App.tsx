@@ -8,6 +8,8 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { BusinessCreatePage } from "./pages/BusinessCreatePage";
 import { BusinessSettingsPage } from "./pages/BusinessSettingsPage";
+import { ProductLibraryPage } from "./pages/ProductLibraryPage";
+import { ProductCreatePage } from "./pages/ProductCreatePage";
 
 function AppWithAuth() {
   const { loading } = useAuth();
@@ -39,6 +41,22 @@ function AppWithAuth() {
           element={
             <ProtectedRoute>
               <BusinessSettingsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/products"
+          element={
+            <ProtectedRoute>
+              <ProductLibraryPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/products/create"
+          element={
+            <ProtectedRoute>
+              <ProductCreatePage />
             </ProtectedRoute>
           }
         />
